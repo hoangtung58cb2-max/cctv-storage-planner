@@ -1,0 +1,53 @@
+{
+  "name": "cctv-storage-planner",
+  "productName": "CCTV Storage Planner",
+  "version": "1.1.0",
+  "description": "Tính dung lượng lưu trữ camera theo phương pháp Network Optix, Axis, Advidia, Hanwha",
+  "main": "main.js",
+  "author": "CCTV Storage Planner",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:catalog": "node scripts/build-catalog.js",
+    "pack:win": "npm run build:catalog && electron-builder --win --x64",
+    "dist:win": "npm run pack:win && makensis build/installer.nsi"
+  },
+  "build": {
+    "appId": "vn.cctv.storageplanner",
+    "productName": "CCTV Storage Planner",
+    "copyright": "CCTV Storage Planner",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "catalog/fetchers/**/*",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "afterPack": "./build/after-pack.js"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8",
+    "resedit": "^2.0.3"
+  },
+  "dependencies": {
+    "node-html-parser": "^6.1.13"
+  }
+}

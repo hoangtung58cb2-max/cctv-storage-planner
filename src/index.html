@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCTV Storage Planner</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1559d6"/><rect x="13" y="15" width="38" height="9" rx="3" fill="#fff"/><rect x="13" y="28" width="38" height="9" rx="3" fill="#fff" opacity=".82"/><rect x="13" y="41" width="38" height="9" rx="3" fill="#fff" opacity=".64"/><circle cx="44" cy="19.5" r="2" fill="#1559d6"/><circle cx="44" cy="32.5" r="2" fill="#1559d6"/><circle cx="44" cy="45.5" r="2" fill="#1559d6"/></svg>
+      <div><b>CCTV Storage</b><span>Planner</span></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Điều hướng"></nav>
+    <div class="side-foot">Phiên bản 1.1.0</div>
+  </aside>
+  <div class="main">
+    <header class="tbar">
+      <div class="pinfo"><div class="pname" id="pname"></div><div class="pfile" id="pfile"></div></div>
+      <div class="seg" id="seg" role="group" aria-label="Phương pháp tính"></div>
+      <div class="tacts" id="tacts"></div>
+    </header>
+    <section class="kpis" id="kpis" aria-label="Kết quả"></section>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+<div id="print-root" class="print-root"></div>
+<div id="modal" class="modal" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file-in" accept=".camproj,.json" hidden>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="calc.js"></script>
+<script src="catalog-data.js"></script>
+<script src="devices.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
