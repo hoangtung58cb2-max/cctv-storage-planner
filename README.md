@@ -4,6 +4,8 @@ Phần mềm Windows tính dung lượng lưu trữ camera theo 4 phương pháp
 
 ## Cài đặt
 
+Tải bản mới nhất ở mục [Releases](../../releases).
+
 **Bộ cài** `CCTV-Storage-Planner-Setup-1.1.0.exe`
 1. Chạy file cài đặt. Nếu Windows hiện "Windows protected your PC", bấm **More info → Run anyway** (phần mềm chưa ký số).
 2. Cài vào `%LOCALAPPDATA%\Programs\CCTV Storage Planner`, không cần quyền Administrator.
